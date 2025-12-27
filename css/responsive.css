@@ -1,0 +1,341 @@
+/* ===================================
+   Responsive Styles
+   =================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        max-width: 100%;
+    }
+    
+    .gallery-main,
+    .product-gallery {
+        width: 100%;
+        max-width: 610px;
+        margin: 0 auto;
+    }
+    
+    .collection-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .collection-image {
+        width: 100%;
+        height: 500px;
+        margin: 0 auto;
+    }
+    
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .comparison-table {
+        font-size: 14px;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px 8px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    /* Navbar */
+    .nav-container {
+        padding: 0 20px;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--color-white);
+        padding: 20px;
+        gap: 16px;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+    
+    .nav-links.active {
+        transform: translateX(0);
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    /* Hero */
+    .hero-section {
+        height: auto;
+        min-height: 600px;
+    }
+    
+    .hero-content {
+        position: static;
+        transform: none;
+        padding: 100px 20px 60px;
+        max-width: 100%;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .stat-value {
+        font-size: 48px;
+    }
+    
+    /* Product Section */
+    .product-section {
+        padding: 60px 0;
+    }
+    
+    .product-container {
+        padding: 0 20px;
+    }
+    
+    .gallery-main {
+        height: 400px;
+    }
+    
+    .gallery-thumbnails {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    
+    .fragrance-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .option-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 20px;
+    }
+    
+    .option-card img {
+        width: 50px;
+        height: 85px;
+    }
+    
+    /* Subscription Cards */
+    .card-title-row {
+        flex-wrap: wrap;
+    }
+    
+    .card-price {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 8px;
+    }
+    
+    .one-time-images {
+        gap: 20px;
+    }
+    
+    .one-time-images img {
+        width: 50px;
+        height: 85px;
+    }
+    
+    /* Collection */
+    .collection-section {
+        padding: 60px 0;
+    }
+    
+    .collection-container {
+        padding: 0 20px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .collection-image {
+        height: 400px;
+    }
+    
+    /* Statistics */
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0 20px;
+    }
+    
+    /* Comparison */
+    .comparison-section {
+        padding: 60px 0;
+    }
+    
+    .comparison-container {
+        padding: 0 20px;
+    }
+    
+    .comparison-header h2 {
+        font-size: 28px;
+    }
+    
+    /* Comparison Table Mobile Layout - Horizontal Scroll */
+    .comparison-table {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap !important;
+        border-collapse: separate !important; /* Better for sticky cols */
+        border-spacing: 0 !important;
+    }
+    
+    .comparison-table thead {
+        display: table-header-group !important;
+    }
+    
+    .comparison-table tbody {
+        display: table-row-group !important;
+    }
+    
+    .comparison-table tr {
+        display: table-row !important;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        display: table-cell !important;
+        padding: 10px !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        white-space: normal !important; /* Allow text wrapping inside cells */
+        min-width: 100px !important; /* Ensure columns don't collapse too much */
+        border-bottom: 1px solid var(--color-text-light) !important;
+        background: transparent;
+    }
+    
+    /* Sticky First Column */
+    .comparison-table th.feature-col,
+    .comparison-table td.feature-name {
+        text-align: left !important;
+        position: sticky !important;
+        left: 0 !important;
+        background: var(--color-white) !important;
+        z-index: 10 !important;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05) !important;
+        min-width: 140px !important;
+        border-right: 1px solid var(--color-text-light) !important;
+    }
+    
+    /* Fix Brand Column display */
+    .brand-col {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-width: 100px !important;
+        gap: 8px !important;
+    }
+    
+    /* Inner content of brand column */
+    .brand-col img {
+        display: block !important;
+        margin: 0 !important;
+        width: 50px !important;
+        height: 44px !important;
+        object-fit: cover !important;
+        border-radius: 8px !important;
+        flex-shrink: 0 !important;
+    }
+    
+    .brand-col span {
+        display: inline-block !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+    
+    /* Footer */
+    .footer-container {
+        padding: 0 20px;
+    }
+    
+    .footer-logo {
+        font-size: 32px;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-image {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Focus styles */
+*:focus-visible {
+    outline: 2px solid var(--color-primary-mid);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-primary-mid);
+    outline-offset: 2px;
+}
